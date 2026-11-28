@@ -1,0 +1,23 @@
+import { legal } from "@/lib/legal";
+
+export const dynamic = "force-dynamic";
+export const metadata = { title: "Confidentialité et cookies" };
+
+export default function Page() {
+  const l = legal();
+  return (
+    <main className="mx-auto max-w-3xl px-4 pt-6">
+      <h1 className="text-3xl font-black">Confidentialité et cookies</h1>
+      <div className="mt-6 grid gap-4 muted">
+        <h2 className="text-lg font-bold text-[var(--fg)]">Votre cours</h2>
+        <p>Le texte que vous collez est transmis à notre prestataire d&apos;intelligence artificielle (Groq, Inc.) uniquement pour créer la fiche et le quiz. Il n&apos;est pas enregistré sur nos serveurs. Évitez d&apos;y mettre des informations personnelles.</p>
+        <h2 className="text-lg font-bold text-[var(--fg)]">Publicité</h2>
+        <p>Le service est financé par des annonces de Google. Google et ses partenaires peuvent utiliser des cookies pour diffuser et mesurer les annonces. Avec votre accord (bandeau de consentement), les annonces peuvent être personnalisées ; sinon, seules des annonces non personnalisées sont affichées. Vous pouvez modifier vos choix à tout moment depuis le bandeau ou sur adssettings.google.com. En savoir plus : <a className="underline" href="https://policies.google.com/technologies/partner-sites" rel="nofollow">comment Google utilise les données des sites partenaires</a>.</p>
+        <h2 className="text-lg font-bold text-[var(--fg)]">Limites d&apos;utilisation</h2>
+        <p>Pour limiter les abus, l&apos;adresse IP est utilisée temporairement en mémoire pour compter les demandes du jour, puis effacée chaque jour.</p>
+        <h2 className="text-lg font-bold text-[var(--fg)]">Vos droits</h2>
+        <p>Contact : {l.email}. Vous pouvez aussi saisir la CNIL (cnil.fr).</p>
+      </div>
+    </main>
+  );
+}

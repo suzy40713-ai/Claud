@@ -1,0 +1,32 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import "./globals.css";
+import { SITE } from "@/lib/site";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE.url),
+  title: { default: `${SITE.name} : fiche de révision et quiz automatiques à partir de ton cours`, template: `%s · ${SITE.name}` },
+  description:
+    "Colle ton cours : obtiens en quelques secondes une fiche de révision (l'essentiel, les notions clés) et un quiz de 10 questions corrigé. Gratuit, sans inscription.",
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="fr">
+      <body className="flex min-h-dvh flex-col">
+        <header className="mx-auto flex w-full max-w-3xl items-center justify-between px-4 py-4">
+          <Link href="/" className="text-lg font-black">Révise <span className="text-indigo-600">Malin</span></Link>
+          <Link href="/#outil" className="text-sm font-semibold text-indigo-600">Créer une fiche</Link>
+        </header>
+        <div className="flex-1">{children}</div>
+        <footer className="mt-16 border-t border-[var(--line)] py-8 text-sm muted">
+          <div className="mx-auto flex max-w-3xl flex-wrap gap-x-5 gap-y-2 px-4">
+            <span>© 2026 {SITE.name}</span>
+            <Link href="/mentions-legales">Mentions légales</Link>
+            <Link href="/confidentialite">Confidentialité et cookies</Link>
+          </div>
+        </footer>
+      </body>
+    </html>
+  );
+}

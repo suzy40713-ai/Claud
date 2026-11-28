@@ -1,0 +1,55 @@
+import { Studio } from "@/components/studio";
+
+const FAQ: [string, string][] = [
+  ["C'est vraiment gratuit ?", "Oui. Le service est financé par la publicité : une courte annonce peut s'afficher avant la création de la fiche."],
+  ["Mon cours est-il enregistré ?", "Non. Le texte est envoyé à l'intelligence artificielle pour créer la fiche, puis rien n'est conservé sur nos serveurs."],
+  ["Les fiches sont-elles fiables ?", "L'IA est guidée pour n'utiliser que ton cours, mais elle peut se tromper. Relis toujours la fiche et compare avec ton cours."],
+  ["Quels cours fonctionnent le mieux ?", "Les cours rédigés (histoire, SVT, géographie, philosophie, droit, économie, sciences). Les exercices de maths avec beaucoup de formules marchent moins bien."],
+  ["Combien de fiches par jour ?", "Jusqu'à 8 fiches par jour et par personne, pour que le service reste gratuit pour tout le monde."],
+];
+
+export default function Home() {
+  return (
+    <main className="mx-auto max-w-3xl px-4">
+      <section className="pt-6 pb-6">
+        <h1 className="text-3xl leading-tight font-black sm:text-5xl">
+          Ton cours devient une <span className="text-indigo-600">fiche de révision</span> et un <span className="text-indigo-600">quiz</span>
+        </h1>
+        <p className="mt-4 text-lg muted">
+          Colle ta leçon : en 15 secondes, tu obtiens l&apos;essentiel à retenir, les notions clés et 10 questions corrigées
+          pour vérifier que tu as compris. Gratuit, sans inscription.
+        </p>
+      </section>
+      <Studio />
+      <section className="mt-14 grid gap-4">
+        <h2 className="text-2xl font-black">Comment réviser avec une fiche et un quiz ?</h2>
+        <p className="muted">
+          Relire son cours ne suffit pas : on retient mieux en se testant. La méthode la plus efficace consiste à lire la fiche,
+          cacher son cours, puis répondre au quiz. Les questions ratées montrent exactement ce qu&apos;il faut revoir.
+        </p>
+        <ol className="list-decimal space-y-1 pl-5 muted">
+          <li>Colle ton cours et choisis ton niveau.</li>
+          <li>Lis la fiche : l&apos;essentiel, puis les notions clés.</li>
+          <li>Fais le quiz sans regarder ton cours, puis regarde ta note et les explications.</li>
+          <li>Refais le quiz le lendemain : c&apos;est la répétition espacée qui fixe les connaissances.</li>
+        </ol>
+        <h2 className="mt-6 text-2xl font-black">Questions fréquentes</h2>
+        <dl className="grid gap-4">
+          {FAQ.map(([q, a]) => (
+            <div key={q}><dt className="font-bold">{q}</dt><dd className="muted">{a}</dd></div>
+          ))}
+        </dl>
+      </section>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+          }).replace(/</g, "\\u003c"),
+        }}
+      />
+    </main>
+  );
+}
