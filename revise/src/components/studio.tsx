@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { COURS_MAX, COURS_MIN, NIVEAU_LABELS, NIVEAUX, score, type Fiche } from "@/lib/fiche";
 import { REWARDED_UNIT, watchRewardedAd } from "./ad-gate";
+import { Importer } from "./importer";
 
 export function Studio() {
   const [cours, setCours] = useState("");
@@ -17,6 +18,7 @@ export function Studio() {
   const [partage, setPartage] = useState(false);
   const [shareLink, setShareLink] = useState<string | null>(null);
   const [mesQuiz, setMesQuiz] = useState<MesQuiz>([]);
+  const [imported, setImported] = useState<string | null>(null);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -71,9 +73,18 @@ export function Studio() {
   return (
     <div>
       <section className="card p-5 no-print" id="outil">
-        <label htmlFor="cours" className="font-bold">Collez votre cours</label>
+        <label htmlFor="cours" className="font-bold">Collez votre cours, prenez-le en photo ou importez un fichier</label>
+        <Importer
+          onText={(t, source) => {
+            const next = (cours.trim() ? cours.trim() + "\n\n" : "") + t;
+            setCours(next.slice(0, COURS_MAX));
+            setError(next.length > COURS_MAX ? `Le texte dépasse ${COURS_MAX.toLocaleString("fr-FR")} caractères : seule la première partie est gardée. Faites une fiche par partie.` : null);
+            setImported(source === "photo" ? "Texte lu sur la photo : relisez-le et corrigez les erreurs éventuelles avant de créer la fiche." : "Texte importé : vérifiez-le avant de créer la fiche.");
+          }}
+        />
         <textarea
           id="cours"
+          data-testid="cours"
           value={cours}
           onChange={(e) => setCours(e.target.value)}
           rows={10}
@@ -81,6 +92,7 @@ export function Studio() {
           className="input mt-2"
           placeholder="Copiez ici le texte de votre leçon (cours, chapitre de manuel, notes)…"
         />
+        {imported ? <p className="mt-2 rounded-lg bg-emerald-50 p-2 text-sm text-emerald-900" data-testid="import-ok">{imported}</p> : null}
         <div className="mt-1 flex justify-between text-xs muted">
           <span>Minimum {COURS_MIN} caractères. Rien n&apos;est enregistré.</span>
           <span>{cours.length.toLocaleString("fr-FR")} / {COURS_MAX.toLocaleString("fr-FR")}</span>

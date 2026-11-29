@@ -11,6 +11,8 @@ export default function Page() {
       <div className="mt-6 grid gap-4 muted">
         <h2 className="text-lg font-bold text-[var(--fg)]">Votre cours</h2>
         <p>Le texte que vous collez est transmis à notre prestataire d&apos;intelligence artificielle (Groq, Inc.) uniquement pour créer la fiche et le quiz. Il n&apos;est pas enregistré sur nos serveurs. Évitez d&apos;y mettre des informations personnelles.</p>
+        <h2 className="text-lg font-bold text-[var(--fg)]">Photos et fichiers</h2>
+        <p>Les fichiers PDF, Word et texte sont lus directement dans votre navigateur : ils ne sont pas envoyés. Les photos sont réduites puis transmises à Groq, Inc. uniquement pour en lire le texte ; elles ne sont pas conservées sur nos serveurs. Évitez de photographier des informations personnelles.</p>
         <h2 className="text-lg font-bold text-[var(--fg)]">Quiz partagés</h2>
         <p>Si vous partagez un quiz, la fiche et le quiz (sans votre cours) sont conservés 90 jours pour que votre classe puisse y répondre. Les participants indiquent un pseudo et leur note apparaît dans le classement de ce quiz. N&apos;utilisez pas votre nom complet comme pseudo. Pour faire supprimer un quiz ou un résultat, écrivez-nous.</p>
         <h2 className="text-lg font-bold text-[var(--fg)]">Publicité</h2>

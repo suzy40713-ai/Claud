@@ -5,6 +5,7 @@ const FAQ: [string, string][] = [
   ["Mon cours est-il enregistré ?", "Non. Le texte est envoyé à l'intelligence artificielle pour créer la fiche, puis il n'est pas conservé. Seuls les quiz que tu choisis de partager sont gardés 90 jours, sans ton cours."],
   ["Les fiches sont-elles fiables ?", "L'IA est guidée pour n'utiliser que ton cours, mais elle peut se tromper. Relis toujours la fiche et compare avec ton cours."],
   ["Quels cours fonctionnent le mieux ?", "Les cours rédigés (histoire, SVT, géographie, philosophie, droit, économie, sciences). Les exercices de maths avec beaucoup de formules marchent moins bien."],
+  ["Je peux prendre mon cours en photo ?", "Oui : « Photo du cours » lit jusqu'à 4 pages, même écrites à la main. Tu peux aussi importer un PDF, un fichier Word ou un texte. Relis toujours le texte obtenu avant de créer la fiche."],
   ["Comment réviser à plusieurs ?", "Clique sur « Partager le quiz à ma classe » : tu obtiens un lien à envoyer sur WhatsApp ou Snap. Chacun répond avec un pseudo et un classement s'affiche."],
   ["Combien de fiches par jour ?", "Jusqu'à 8 fiches par jour et par personne, pour que le service reste gratuit pour tout le monde."],
 ];
@@ -17,7 +18,7 @@ export default function Home() {
           Ton cours devient une <span className="text-indigo-600">fiche de révision</span> et un <span className="text-indigo-600">quiz</span>
         </h1>
         <p className="mt-4 text-lg muted">
-          Colle ta leçon : en 15 secondes, tu obtiens l&apos;essentiel à retenir, les notions clés et 10 questions corrigées
+          Colle ta leçon, prends-la en photo ou importe ton fichier : en 15 secondes, tu obtiens l&apos;essentiel à retenir, les notions clés et 10 questions corrigées
           pour vérifier que tu as compris. Gratuit, sans inscription.
         </p>
       </section>
