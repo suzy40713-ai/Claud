@@ -17,6 +17,16 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fr">
+      {process.env.NEXT_PUBLIC_ADSENSE_CLIENT ? (
+        <head>
+          {/* Code Google AdSense (vérification du site et annonces) */}
+          <script
+            async
+            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${process.env.NEXT_PUBLIC_ADSENSE_CLIENT}`}
+            crossOrigin="anonymous"
+          />
+        </head>
+      ) : null}
       <body className="flex min-h-dvh flex-col">
         <header className="mx-auto flex w-full max-w-3xl items-center justify-between px-4 py-4">
           <Link href="/" className="text-lg font-black">Révise <span className="text-indigo-600">Malin</span></Link>
