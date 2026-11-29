@@ -56,6 +56,41 @@ async function compress(file: File) {
   return canvas.toDataURL("image/jpeg", 0.85);
 }
 
+type TesseractWorker = { recognize: (img: Blob) => Promise<{ data: { text: string } }>; terminate: () => Promise<unknown> };
+type TesseractLib = {
+  createWorker: (lang: string, oem: number, opts: Record<string, unknown>) => Promise<TesseractWorker>;
+};
+
+/** Lecture des photos directement dans le navigateur (Tesseract, gratuit, la photo n'est pas envoyée). */
+async function readPhotosLocally(files: File[], onProgress: (p: string) => void) {
+  await loadScript("/vendor/tesseract/tesseract.min.js");
+  const T = (window as unknown as { Tesseract: TesseractLib }).Tesseract;
+  onProgress("Préparation du lecteur (première fois : quelques secondes)…");
+  const worker = await T.createWorker("fra", 1, {
+    workerPath: "/vendor/tesseract/worker.min.js",
+    corePath: "/vendor/tesseract/core",
+    langPath: "/vendor/tesseract/lang",
+    gzip: true,
+  });
+  try {
+    const pages: string[] = [];
+    for (let i = 0; i < files.length; i++) {
+      onProgress(`Lecture de la page ${i + 1} sur ${files.length}…`);
+      const bitmap = await createImageBitmap(files[i]);
+      const scale = Math.min(1, 2000 / Math.max(bitmap.width, bitmap.height));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(bitmap.width * scale);
+      canvas.height = Math.round(bitmap.height * scale);
+      canvas.getContext("2d")!.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+      const blob = await new Promise<Blob>((r) => canvas.toBlob((b) => r(b!), "image/png"));
+      pages.push((await worker.recognize(blob)).data.text.trim());
+    }
+    return pages.filter(Boolean).join("\n\n").replace(/[ \t]+\n/g, "\n").trim();
+  } finally {
+    await worker.terminate();
+  }
+}
+
 export function Importer({ onText }: { onText: (text: string, source: string) => void }) {
   const photoInput = useRef<HTMLInputElement>(null);
   const fileInput = useRef<HTMLInputElement>(null);
@@ -70,10 +105,15 @@ export function Importer({ onText }: { onText: (text: string, source: string) =>
     setBusy(`Lecture de ${list.length} photo${list.length > 1 ? "s" : ""}… (≈ 10 s)`);
     try {
       const images = await Promise.all(list.map(compress));
-      const res = await fetch("/api/photo", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ images }) });
-      const data = (await res.json().catch(() => ({}))) as { text?: string; error?: string };
-      if (!res.ok || !data.text) return setError(data.error ?? "La photo n'a pas pu être lue.");
-      onText(data.text, "photo");
+      const res = await fetch("/api/photo", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ images }) }).catch(() => null);
+      const data = (await res?.json().catch(() => ({}))) as { text?: string; error?: string; code?: string } | undefined;
+      if (res?.ok && data?.text) return onText(data.text, "photo");
+      if (res && res.status !== 503 && data?.error && data.code !== "local") return setError(data.error);
+      // Lecture par l'IA indisponible : lecture directement dans le navigateur.
+      const text = await readPhotosLocally(list, setBusy);
+      if (text.replace(/\s/g, "").length < 20)
+        return setError("Aucun texte lisible trouvé. Prenez la photo de plus près, bien à plat et éclairée (l'écriture à la main est plus difficile à lire).");
+      onText(text, "photo");
     } catch {
       setError("Impossible de lire cette image. Essayez une photo JPEG ou PNG.");
     } finally {

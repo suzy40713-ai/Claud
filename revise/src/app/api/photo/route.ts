@@ -18,6 +18,7 @@ async function visionCandidates(key: string): Promise<string[]> {
     });
     const data = (await res.json()) as { data?: { id: string; active?: boolean }[] };
     const ids = (data.data ?? []).filter((m) => m.active !== false).map((m) => m.id);
+    if (!visionModel) console.info("[revise] modèles Groq disponibles :", ids.join(", "));
     const vision = ids.filter((id) => /vision|scout|maverick|vl\b|llava|pixtral|gemma-3|qwen.*vl/i.test(id));
     // Les plus récents d'abord (Llama 4), puis les autres.
     vision.sort((a, b) => Number(/llama-4/i.test(b)) - Number(/llama-4/i.test(a)));
@@ -53,8 +54,8 @@ export async function POST(req: Request) {
   try {
     const models = await visionCandidates(key);
     if (models.length === 0) {
-      console.error("[revise] aucun modèle de lecture d'image disponible sur ce compte Groq");
-      return Response.json({ error: "La lecture des photos est momentanément indisponible. Collez le texte ou importez un fichier." }, { status: 503 });
+      console.warn("[revise] aucun modèle de lecture d'image sur ce compte Groq : lecture dans le navigateur");
+      return Response.json({ error: "local", code: "local" }, { status: 503 });
     }
     let res: Response | null = null;
     for (const model of models.slice(0, 4)) {
@@ -91,8 +92,7 @@ export async function POST(req: Request) {
       // Modèle absent ou ne prenant pas les images : on essaie le suivant ; autre erreur : on arrête.
       if (!(res.status === 404 || res.status === 400)) break;
     }
-    if (!res || !res.ok)
-      return Response.json({ error: "La photo n'a pas pu être lue. Réessayez ou collez le texte." }, { status: 503 });
+    if (!res || !res.ok) return Response.json({ error: "local", code: "local" }, { status: 503 });
     const data = (await res.json()) as { choices?: Array<{ message?: { content?: string } }> };
     const text = (data.choices?.[0]?.message?.content ?? "").trim();
     if (!text || /^AUCUN TEXTE\.?$/i.test(text))
