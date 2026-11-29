@@ -8,6 +8,10 @@ export const metadata: Metadata = {
   title: { default: `${SITE.name} : fiche de révision et quiz automatiques à partir de ton cours`, template: `%s · ${SITE.name}` },
   description:
     "Colle ton cours : obtiens en quelques secondes une fiche de révision (l'essentiel, les notions clés) et un quiz de 10 questions corrigé. Gratuit, sans inscription.",
+  // Vérification du site par Google AdSense (seulement quand l'identifiant est configuré).
+  ...(process.env.NEXT_PUBLIC_ADSENSE_CLIENT
+    ? { other: { "google-adsense-account": process.env.NEXT_PUBLIC_ADSENSE_CLIENT } }
+    : {}),
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

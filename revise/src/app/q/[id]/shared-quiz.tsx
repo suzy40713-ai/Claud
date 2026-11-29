@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import type { Fiche } from "@/lib/fiche";
 import { sur20, type PublicQuiz, type Rang } from "@/lib/share";
+import { AdSlot } from "@/components/ad-slot";
 
 type Result = { fiche: Fiche; bonnes: number; total: number; rangs: Rang[]; participants: number };
 
@@ -50,6 +51,7 @@ export function SharedQuiz({ id, quiz }: { id: string; quiz: PublicQuiz }) {
           <p className="text-5xl font-black">{sur20(result.bonnes, result.total)} / 20</p>
           <p className="muted">{result.bonnes} bonnes réponses sur {result.total}</p>
         </div>
+        <AdSlot id={`resultat-${id}`} />
         <div className="card p-5" data-testid="classement">
           <h2 className="text-xl font-black">🏆 Classement ({result.participants} participant{result.participants > 1 ? "s" : ""})</h2>
           <ol className="mt-3 grid gap-1">

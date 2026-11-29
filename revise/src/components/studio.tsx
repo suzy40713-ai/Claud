@@ -5,6 +5,7 @@ import Link from "next/link";
 import { COURS_MAX, COURS_MIN, NIVEAU_LABELS, NIVEAUX, score, type Fiche } from "@/lib/fiche";
 import { REWARDED_UNIT, watchRewardedAd } from "./ad-gate";
 import { Importer } from "./importer";
+import { AdSlot } from "./ad-slot";
 
 export function Studio() {
   const [cours, setCours] = useState("");
@@ -145,6 +146,7 @@ export function Studio() {
             <p className="mt-4 text-xs muted">Fiche créée par une IA à partir de votre cours : relisez-la et vérifiez avec votre professeur en cas de doute.</p>
           </div>
 
+          <AdSlot id={`fiche-${fiche.titre}`} />
           <div className="card mt-6 p-5" data-testid="quiz">
             <h2 className="text-2xl font-black">Quiz : 10 questions</h2>
             <ol className="mt-4 grid gap-5">
