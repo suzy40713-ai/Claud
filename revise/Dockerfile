@@ -27,6 +27,7 @@ COPY --from=prod-deps --chown=app:app /app/node_modules ./node_modules
 COPY --from=build --chown=app:app /app/.next ./.next
 COPY --from=build --chown=app:app /app/public ./public
 COPY --from=build --chown=app:app /app/package.json /app/next.config.ts ./
+COPY --from=build --chown=app:app /app/src/server ./src/server
 USER app
 EXPOSE 10000
-CMD ["sh", "-c", "node_modules/.bin/next start -p ${PORT}"]
+CMD ["sh", "-c", "node --import tsx src/server/migrate.ts && node_modules/.bin/next start -p ${PORT}"]

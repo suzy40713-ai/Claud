@@ -2,9 +2,10 @@ import { Studio } from "@/components/studio";
 
 const FAQ: [string, string][] = [
   ["C'est vraiment gratuit ?", "Oui. Le service est financé par la publicité : une courte annonce peut s'afficher avant la création de la fiche."],
-  ["Mon cours est-il enregistré ?", "Non. Le texte est envoyé à l'intelligence artificielle pour créer la fiche, puis rien n'est conservé sur nos serveurs."],
+  ["Mon cours est-il enregistré ?", "Non. Le texte est envoyé à l'intelligence artificielle pour créer la fiche, puis il n'est pas conservé. Seuls les quiz que tu choisis de partager sont gardés 90 jours, sans ton cours."],
   ["Les fiches sont-elles fiables ?", "L'IA est guidée pour n'utiliser que ton cours, mais elle peut se tromper. Relis toujours la fiche et compare avec ton cours."],
   ["Quels cours fonctionnent le mieux ?", "Les cours rédigés (histoire, SVT, géographie, philosophie, droit, économie, sciences). Les exercices de maths avec beaucoup de formules marchent moins bien."],
+  ["Comment réviser à plusieurs ?", "Clique sur « Partager le quiz à ma classe » : tu obtiens un lien à envoyer sur WhatsApp ou Snap. Chacun répond avec un pseudo et un classement s'affiche."],
   ["Combien de fiches par jour ?", "Jusqu'à 8 fiches par jour et par personne, pour que le service reste gratuit pour tout le monde."],
 ];
 

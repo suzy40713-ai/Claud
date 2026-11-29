@@ -73,3 +73,28 @@ describe("écriture par l'IA", () => {
     vi.unstubAllEnvs();
   });
 });
+
+describe("partage", () => {
+  it("cache les réponses dans la version publique et valide le pseudo", async () => {
+    const { publicQuiz, attemptSchema, sur20 } = await import("@/lib/share");
+    const pub = publicQuiz(fiche);
+    expect(JSON.stringify(pub)).not.toContain("explication");
+    expect(JSON.stringify(pub)).not.toContain("reponse");
+    expect(pub.questions).toHaveLength(10);
+    expect(attemptSchema.safeParse({ pseudo: "Léa B.", answers: [0, 1, null] }).success).toBe(true);
+    expect(attemptSchema.safeParse({ pseudo: "<script>", answers: [] }).success).toBe(false);
+    expect(attemptSchema.safeParse({ pseudo: "Lé", answers: [5] }).success).toBe(false);
+    expect(sur20(7, 10)).toBe(14);
+  });
+
+  it("signe les fiches : toute modification est refusée", async () => {
+    vi.stubEnv("REVISE_SECRET", "secret-de-test-1234567890");
+    const { signFiche, verifyFiche } = await import("@/server/sign");
+    const json = JSON.stringify(fiche);
+    const sig = signFiche(json);
+    expect(verifyFiche(json, sig)).toBe(true);
+    expect(verifyFiche(json.replace("Révolution", "Restauration"), sig)).toBe(false);
+    expect(verifyFiche(json, "faux")).toBe(false);
+    vi.unstubAllEnvs();
+  });
+});

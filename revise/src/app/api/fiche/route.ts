@@ -1,6 +1,8 @@
 import { requestSchema, shuffleQuiz } from "@/lib/fiche";
 import { writeFiche } from "@/server/ai";
 import { clientIp, consume, refund } from "@/server/limits";
+import { sharingEnabled } from "@/server/quizzes";
+import { signFiche } from "@/server/sign";
 
 export const maxDuration = 120;
 
@@ -19,5 +21,10 @@ export async function POST(req: Request) {
     refund(ip);
     return Response.json({ error: "La fiche n'a pas pu être créée. Réessayez dans un instant." }, { status: 503 });
   }
-  return Response.json({ fiche: shuffleQuiz(fiche, Date.now()) }, { headers: { "Cache-Control": "no-store" } });
+  const shuffled = shuffleQuiz(fiche, Date.now());
+  // Signature : permet de partager ce quiz plus tard sans pouvoir le modifier.
+  return Response.json(
+    { fiche: shuffled, sig: signFiche(JSON.stringify(shuffled)), partage: sharingEnabled() },
+    { headers: { "Cache-Control": "no-store" } },
+  );
 }
