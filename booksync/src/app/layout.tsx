@@ -16,6 +16,9 @@ export const metadata: Metadata = {
   ...(process.env.GOOGLE_SITE_VERIFICATION
     ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } }
     : {}),
+  // Google AdSense : validation du domaine booksynchronise.fr (les annonces ne s'affichent que sur
+  // revise.booksynchronise.fr ; aucune publicité sur BookSync).
+  other: { "google-adsense-account": "ca-pub-4525595036236887" },
 };
 
 export const viewport: Viewport = {
