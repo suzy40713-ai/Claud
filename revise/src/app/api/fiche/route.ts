@@ -18,6 +18,7 @@ export async function POST(req: Request) {
   if (!limit.ok) return Response.json({ error: limit.reason }, { status: 429 });
   const fiche = await writeFiche(parsed.data);
   if (!fiche) {
+    console.warn("[revise] fiche non créée après 2 essais");
     refund(ip);
     return Response.json({ error: "La fiche n'a pas pu être créée. Réessayez dans un instant." }, { status: 503 });
   }

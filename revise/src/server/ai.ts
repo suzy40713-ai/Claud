@@ -1,6 +1,6 @@
 import "server-only";
 import { z } from "zod";
-import { checkFiche, ficheSchema, prompt, SYSTEM, type Fiche, type FicheRequest } from "@/lib/fiche";
+import { checkFiche, ficheSchema, normalizeFiche, prompt, SYSTEM, type Fiche, type FicheRequest } from "@/lib/fiche";
 
 function extractJson(text: string) {
   const a = text.indexOf("{");
@@ -33,17 +33,30 @@ ${JSON.stringify(z.toJSONSchema(ficheSchema))}`;
             { role: "system", content: system },
             { role: "user", content: prompt(r) },
           ],
-          max_tokens: 5000,
+          max_tokens: 9000,
           temperature: 0.3,
           response_format: { type: "json_object" },
           ...(model.includes("gpt-oss") ? { reasoning_effort: "low" } : {}),
         }),
         signal: AbortSignal.timeout(60_000),
       });
-      if (!res.ok) throw new Error(`Groq HTTP ${res.status}`);
-      const data = (await res.json()) as { choices?: Array<{ message?: { content?: string } }> };
-      const parsed = ficheSchema.safeParse(extractJson(data.choices?.[0]?.message?.content ?? ""));
-      if (!parsed.success) continue;
+      if (!res.ok) throw new Error(`Groq HTTP ${res.status} ${(await res.text()).slice(0, 200)}`);
+      const data = (await res.json()) as { choices?: Array<{ message?: { content?: string }; finish_reason?: string }> };
+      const choice = data.choices?.[0];
+      if (choice?.finish_reason === "length") {
+        console.warn("[revise] réponse de l'IA coupée (trop longue)");
+        continue;
+      }
+      const json = extractJson(choice?.message?.content ?? "");
+      if (!json) {
+        console.warn("[revise] réponse de l'IA sans JSON lisible :", (choice?.message?.content ?? "").slice(0, 200));
+        continue;
+      }
+      const parsed = ficheSchema.safeParse(normalizeFiche(json));
+      if (!parsed.success) {
+        console.warn("[revise] réponse hors format :", JSON.stringify(parsed.error.issues.slice(0, 3)));
+        continue;
+      }
       const problem = checkFiche(parsed.data);
       if (!problem) return parsed.data;
       console.warn("[revise] fiche refusée :", problem);

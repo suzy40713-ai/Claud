@@ -95,3 +95,35 @@ Crée une fiche de révision (titre, résumé en points, notions clés) et un qu
 ${r.cours}
 """`;
 }
+
+/**
+ * Rend la réponse de l'IA plus tolérante avant validation : bonne réponse donnée en lettre (« B »),
+ * en texte (« 2 ») ou en numéro 1 à 4, ou égale au texte d'un des choix.
+ */
+export function normalizeFiche(raw: unknown): unknown {
+  if (!raw || typeof raw !== "object") return raw;
+  const f = raw as Record<string, unknown>;
+  if (!Array.isArray(f.quiz)) return raw;
+  const quiz = f.quiz.map((q) => {
+    if (!q || typeof q !== "object") return q;
+    const item = { ...(q as Record<string, unknown>) };
+    const choix = Array.isArray(item.choix) ? item.choix.map((c) => String(c).trim()) : item.choix;
+    item.choix = choix;
+    let r = item.reponse ?? item.bonne_reponse ?? item.answer;
+    if (typeof r === "string") {
+      const t = r.trim();
+      if (/^[A-Da-d]$/.test(t)) r = t.toUpperCase().charCodeAt(0) - 65;
+      else if (/^\d+$/.test(t)) r = Number(t);
+      else if (Array.isArray(choix)) r = choix.findIndex((c) => c.toLowerCase() === t.toLowerCase());
+    }
+    item.reponse = r;
+    if (typeof item.explication !== "string") item.explication = "";
+    return item;
+  });
+  // Numérotation 1 à 4 au lieu de 0 à 3 : aucune réponse à 0 et au moins une à 4.
+  const reps = quiz.map((q) => (q as { reponse?: unknown }).reponse);
+  if (reps.every((r) => typeof r === "number") && !reps.includes(0) && reps.includes(4)) {
+    quiz.forEach((q) => ((q as { reponse: number }).reponse -= 1));
+  }
+  return { ...f, quiz };
+}

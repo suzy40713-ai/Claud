@@ -98,3 +98,18 @@ describe("partage", () => {
     vi.unstubAllEnvs();
   });
 });
+
+describe("tolérance du format de l'IA", () => {
+  it("accepte les réponses en lettre, en texte ou numérotées de 1 à 4", async () => {
+    const { normalizeFiche, ficheSchema, checkFiche } = await import("@/lib/fiche");
+    const lettres = { ...fiche, quiz: fiche.quiz.map((q) => ({ ...q, reponse: "B" })) };
+    const n1 = ficheSchema.parse(normalizeFiche(lettres));
+    expect(n1.quiz.every((q) => q.reponse === 1)).toBe(true);
+    const unAQuatre = { ...fiche, quiz: fiche.quiz.map((q, i) => ({ ...q, reponse: (i % 4) + 1 })) };
+    const n2 = ficheSchema.parse(normalizeFiche(unAQuatre));
+    expect(n2.quiz.map((q) => q.reponse).slice(0, 4)).toEqual([0, 1, 2, 3]);
+    const texte = { ...fiche, quiz: fiche.quiz.map((q) => ({ ...q, reponse: q.choix[2] })) };
+    expect(ficheSchema.parse(normalizeFiche(texte)).quiz[0].reponse).toBe(2);
+    expect(checkFiche(ficheSchema.parse(normalizeFiche(fiche)))).toBeNull();
+  });
+});
