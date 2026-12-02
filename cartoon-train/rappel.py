@@ -72,7 +72,7 @@ CTA = "Partage ce rappel à quelqu'un qui en a besoin. Et abonne-toi pour d'autr
 def rappel(slug, title, hook, caption, tags, beats):
     beats.append(bilal(CTA, "mosquee", stamp="PARTAGE", cta=True))
     return dict(slug=slug, title=title, hero=YANIS, hook_text=hook, caption_y=1390, caps="keywords",
-                no_title=True, out="videos-rappel", caption=caption, beats=beats,
+                no_title=True, out="videos-rappel", cta_title="Partage ce rappel", caption=caption, beats=beats,
                 hashtags=["#rappel", "#islam", "#rappelislam"] + tags + ["#muslim", "#animation", "#pourtoi"])
 
 

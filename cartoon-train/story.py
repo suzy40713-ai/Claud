@@ -427,8 +427,9 @@ def frame_svg(segs, total, t):
     if cur["fx"].get("stamp"):  # gros tampon rouge qui claque au début de la réplique
         u_ = t - cur["t0"]
         k = 1.6 - 0.6 * ease(u_ / 0.18)
-        ui.append('<g transform="translate(540 %d) rotate(-8) scale(%.3f)">' % (1120 if cur["fx"].get("money") is not None else 430, k))
         tw_ = text_w(cur["fx"]["stamp"], 150) + 120
+        k *= min(1.0, 900 / tw_)  # les tampons longs rétrécissent pour rester dans l'écran
+        ui.append('<g transform="translate(540 %d) rotate(-8) scale(%.3f)">' % (1120 if cur["fx"].get("money") is not None else 430, k))
         ui.append(rect(-tw_ / 2, -115, tw_, 210, "#ffffff", rx=30, stroke=cur["fx"].get("stamp_col", "#e3121b"), sw=16))
         ui.append(text_el(0, 52, cur["fx"]["stamp"], 150, cur["fx"].get("stamp_col", "#e3121b"), weight=900))
         ui.append("</g>")
