@@ -348,6 +348,11 @@ def hat_parts(hat, x, hy, R):
                 circle(x - R * 0.55, hy - R * 0.8, R * 0.16, "#1d4ed8", sw=4) +
                 circle(x - R * 0.55, hy - R * 0.8, R * 0.1, "#ffffff", sw=0, stroke="none") +
                 circle(x - R * 0.55, hy - R * 0.8, R * 0.05, "#e63946", sw=0, stroke="none"))
+    if kind == "kufi":  # calotte (kufi) blanche avec petit motif brodé
+        return (path("M %s %s Q %s %s %s %s Z" % (f(x - R * 0.9), f(hy - R * 0.62), f(x), f(hy - R * 1.55),
+                                                 f(x + R * 0.9), f(hy - R * 0.62)), fill=col, sw=6) +
+                path("M %s %s Q %s %s %s %s" % (f(x - R * 0.82), f(hy - R * 0.8), f(x), f(hy - R * 0.98),
+                                               f(x + R * 0.82), f(hy - R * 0.8)), stroke="#c9b37e", sw=6))
     if kind == "crown":  # couronne royale dorée
         pts = []
         for k in range(7):

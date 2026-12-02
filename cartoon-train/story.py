@@ -429,8 +429,8 @@ def frame_svg(segs, total, t):
         k = 1.6 - 0.6 * ease(u_ / 0.18)
         ui.append('<g transform="translate(540 %d) rotate(-8) scale(%.3f)">' % (1120 if cur["fx"].get("money") is not None else 430, k))
         tw_ = text_w(cur["fx"]["stamp"], 150) + 120
-        ui.append(rect(-tw_ / 2, -115, tw_, 210, "#ffffff", rx=30, stroke="#e3121b", sw=16))
-        ui.append(text_el(0, 52, cur["fx"]["stamp"], 150, "#e3121b", weight=900))
+        ui.append(rect(-tw_ / 2, -115, tw_, 210, "#ffffff", rx=30, stroke=cur["fx"].get("stamp_col", "#e3121b"), sw=16))
+        ui.append(text_el(0, 52, cur["fx"]["stamp"], 150, cur["fx"].get("stamp_col", "#e3121b"), weight=900))
         ui.append("</g>")
     if cur["fx"].get("inner") and u_beat > 0.55:
         k = ease((u_beat - 0.55) / 0.12)
@@ -844,6 +844,9 @@ def main():
     elif a.story.startswith("pc") or a.story.startswith("pg") or a.story == "percer":
         from percer import STORIES as PR
         stories = [s_ for s_ in PR if a.story == "percer" or s_["slug"].startswith(a.story)]
+    elif a.story.startswith("ra"):
+        from rappel import STORIES as RA
+        stories = [s_ for s_ in RA if a.story == "raall" or s_["slug"].startswith(a.story)]
     elif a.story.startswith("fx"):
         from faux import STORIES as FX
         stories = [s_ for s_ in FX if a.story == "fxall" or s_["slug"].startswith(a.story)]
