@@ -1,6 +1,6 @@
 # Révise Malin : 3 vidéos TikTok / Reels
 
-Vidéos muettes : ajoutez un **son tendance** dans TikTok au moment de publier (bouton « Sons »).
+Vidéos avec voix off (ElevenLabs, voix « Chloé »). Vous pouvez ajouter un son tendance très bas en fond dans TikTok (bouton « Sons », volume du son à 10-15 %).
 Le site s'écrit en toutes lettres à la fin de chaque vidéo. Comme le lien en bio est celui de BookSync, écrivez l'adresse dans la description et dans un commentaire épinglé.
 
 ## 01 · Contrôle demain
