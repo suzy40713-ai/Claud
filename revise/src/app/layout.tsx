@@ -29,13 +29,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       ) : null}
       <body className="flex min-h-dvh flex-col">
         <header className="mx-auto flex w-full max-w-3xl items-center justify-between px-4 py-4">
-          <Link href="/" className="text-lg font-black">Révise <span className="text-indigo-600">Malin</span></Link>
-          <Link href="/#outil" className="text-sm font-semibold text-indigo-600">Créer une fiche</Link>
+          <Link href="/" className="text-lg font-black whitespace-nowrap">Révise <span className="text-indigo-600">Malin</span></Link>
+          <nav className="flex gap-4 text-sm font-semibold whitespace-nowrap text-indigo-600"><Link href="/fiches">Fiches</Link><Link href="/#outil">Créer une fiche</Link></nav>
         </header>
         <div className="flex-1">{children}</div>
         <footer className="mt-16 border-t border-[var(--line)] py-8 text-sm muted">
           <div className="mx-auto flex max-w-3xl flex-wrap gap-x-5 gap-y-2 px-4">
             <span>© 2026 {SITE.name}</span>
+            <Link href="/fiches">Fiches de révision</Link>
             <Link href="/mentions-legales">Mentions légales</Link>
             <Link href="/confidentialite">Confidentialité et cookies</Link>
           </div>

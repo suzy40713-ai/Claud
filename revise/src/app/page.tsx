@@ -1,4 +1,6 @@
+import Link from "next/link";
 import { Studio } from "@/components/studio";
+import { FICHES } from "@/content/fiches";
 
 const FAQ: [string, string][] = [
   ["C'est vraiment gratuit ?", "Oui. Le service est financé par la publicité : une courte annonce peut s'afficher avant la création de la fiche."],
@@ -35,6 +37,14 @@ export default function Home() {
           <li>Fais le quiz sans regarder ton cours, puis regarde ta note et les explications.</li>
           <li>Refais le quiz le lendemain : c&apos;est la répétition espacée qui fixe les connaissances.</li>
         </ol>
+        <h2 className="mt-6 text-2xl font-black">Fiches de révision prêtes à l&apos;emploi</h2>
+        <p className="muted">Pas ton cours sous la main ? Révise avec nos {FICHES.length} fiches gratuites, chacune avec un quiz corrigé.</p>
+        <ul className="flex flex-wrap gap-2">
+          {FICHES.slice(0, 12).map((f) => (
+            <li key={f.slug}><Link className="choice inline-block text-sm" href={`/fiches/${f.slug}`}>{f.titre}</Link></li>
+          ))}
+        </ul>
+        <p><Link className="font-semibold text-indigo-600" href="/fiches">Voir toutes les fiches par matière →</Link></p>
         <h2 className="mt-6 text-2xl font-black">Questions fréquentes</h2>
         <dl className="grid gap-4">
           {FAQ.map(([q, a]) => (
