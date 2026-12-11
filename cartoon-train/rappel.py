@@ -240,3 +240,21 @@ STORIES += [
                      "avec.", "mosquee"),
            ]),
 ]
+
+
+# --- Rappel « republie » en plein milieu de la vidéo, au moment du suspense (bandeau + Bilal face caméra).
+REPUB = ("Attends. Avant de continuer, republie cette vidéo. Le Prophète, paix et salut sur lui, a dit : celui qui "
+         "indique un bien a la même récompense que celui qui le fait.")
+REPUB_AT = {"ra01": 6, "ra02": 6, "ra03": 4, "ra04": 4, "ra05": 6, "ra06": 6, "ra07": 5}
+
+
+def republie(scene):
+    cast = [(YANIS, XY, dict(expr="smile", look=(1, 0))),
+            (BILAL, XB, dict(expr="smile", look="CAM", pose="gesture"))]
+    return B(REPUB, scene, cast, (XB - 140, 1000, 1.18), talk=1, voice=V_B, mid_cta=True)
+
+
+for _s in STORIES:
+    _k = REPUB_AT[_s["slug"][:4]]
+    _s["beats"].insert(_k, republie(_s["beats"][_k - 1]["scene"]))
+    _s.update(mid_title="Republie la vidéo", mid_sub="Pour gagner des hassanat", mid_btn="Republier")

@@ -16,7 +16,9 @@ Lien en bio : https://beacons.ai/minifun. Public : francophone, 12-25 ans. Tout 
 - **Rappels islamiques à 2** (rappel.py, ra01-04, 02/12/2026) : Yanis (voix Léo) donne une excuse, Bilal
   (kufi, voix Aziz `3r8pRm4HfmSf9lO6MOMl`) répond avec un verset ou un hadith authentique, tampon vert
   « RAPPEL », décor `mosquee`. JAMAIS d'insulte dans ce format, jamais de prophète ou compagnon dessiné,
-  sources citées en commentaire. Fin = « Partage ce rappel » (le partage est le moteur de ce format).
+  sources citées en commentaire. Fin = « Partage ce rappel ». Au milieu, au moment du suspense : Bilal face caméra
+  « republie cette vidéo » + hadith (Muslim 1893) + bandeau « Republier » (`REPUB_AT` dans rappel.py).
+  ra05-07 = récits : UNE histoire authentique racontée du début à la fin, Yanis relance (« Et après ? »).
 
 ## Ce qui ne marche pas
 - Vidéos en anglais, reposts de vidéos déjà publiées, intro lente sans accroche.
