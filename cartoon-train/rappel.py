@@ -148,3 +148,95 @@ STORIES = [
                yanis("Alors… je commence par sourire.", "park", "smile"),
            ]),
 ]
+
+
+# --- Récits : une seule histoire authentique qui dure toute la vidéo. Yanis pose UNE question au début,
+# Bilal raconte, Yanis relance (« Et après ? »). Tampons seulement aux moments forts.
+def conte(text, scene, stamp=None, **kw):
+    return bilal(text, scene, stamp=stamp, **kw)
+
+
+STORIES += [
+    rappel("ra05-100-personnes", "L'homme qui avait tué 100 personnes", "Il a tué 100 personnes… et après ?",
+           "Il avait tué 100 personnes… et la fin est incroyable 😳 Ne désespère jamais de la miséricorde d'Allah. "
+           "Partage à quelqu'un qui en a besoin.", ["#repentir", "#histoire"], [
+               yanis("Frère, j'ai fait trop de mauvaises choses. Allah ne me pardonnera jamais.", "park", "sad",
+                     tag="TROP TARD ?"),
+               conte("Tu connais l'histoire de l'homme qui avait tué cent personnes ? Le Prophète, paix et salut "
+                     "sur lui, l'a racontée.", "mosquee"),
+               yanis("Cent personnes ?! Raconte.", "mosquee", "shocked"),
+               conte("Avant nous, un homme avait tué quatre-vingt-dix-neuf personnes. Il voulait se repentir. "
+                     "Il est allé voir un moine, et il lui a demandé : est-ce que j'ai encore une chance ?",
+                     "waiting"),
+               yanis("Et le moine a dit quoi ?", "waiting", "shocked"),
+               conte("Il a dit : non. Alors l'homme l'a tué, lui aussi. Ça faisait cent.", "waiting", stamp="100",
+                     dark=0.3),
+               conte("Mais il n'a pas abandonné. Il a continué à chercher, et il a trouvé un savant. Le savant lui a dit : bien sûr que "
+                     "tu peux te repentir. Va dans telle ville, il y a des gens qui adorent Allah. Et ne reviens "
+                     "jamais dans ta ville.", "park"),
+               yanis("Et il y est arrivé ?", "park", "shocked"),
+               conte("Non. Il est mort en plein milieu du chemin. Alors les anges de la miséricorde et les anges "
+                     "du châtiment se sont disputés pour lui.", "park", dark=0.3),
+               yanis("Et qui a gagné ?", "park", "shocked", tag="QUI ?"),
+               conte("On a mesuré la distance. Il était plus proche de la ville des gens de bien. D'un tout petit "
+                     "peu. Et ce sont les anges de la miséricorde qui l'ont emporté.", "mosquee",
+                     stamp="PARDONNÉ"),
+               yanis("Donc… pour moi non plus, ce n'est pas trop tard ?", "mosquee", "smile"),
+               conte("Tant que tu es en vie, ce n'est jamais trop tard. Fais juste le premier pas.", "mosquee"),
+           ]),
+    rappel("ra06-chien", "L'homme qui a donné à boire à un chien", "Pardonné grâce à… un chien ?!",
+           "Il a été pardonné pour un peu d'eau… 🥺 Aucune bonne action n'est petite. Partage ce rappel.",
+           ["#bonnesactions", "#histoire"], [
+               yanis("C'est quoi l'intérêt d'être gentil ? Personne ne voit ce que je fais.", "cafe", "smug",
+                     tag="PERSONNE NE VOIT"),
+               conte("Allah voit tout. Écoute cette histoire. Le Prophète, paix et salut sur lui, l'a racontée.",
+                     "mosquee"),
+               yanis("Vas-y, je t'écoute.", "mosquee", "smile"),
+               conte("Un homme marchait sous une chaleur terrible. Il avait tellement soif. Il trouve un puits, "
+                     "il descend, et il boit.", "beach"),
+               yanis("D'accord… et ensuite ?", "beach", "smile"),
+               conte("Quand il remonte, il voit un chien. La langue pendante, il mangeait la terre mouillée "
+                     "tellement il avait soif.", "beach", dark=0.2),
+               yanis("Et l'homme est reparti ?", "beach", "sad"),
+               conte("Non. Il s'est dit : ce chien a aussi soif que moi tout à l'heure. Il redescend dans le "
+                     "puits, et il remplit sa chaussure en cuir avec de l'eau.", "park"),
+               yanis("Sa chaussure ?!", "park", "shocked", tag="SA CHAUSSURE ?!"),
+               conte("Il la tient avec la bouche pour remonter, et il donne à boire au chien. Personne ne l'a "
+                     "vu… sauf Allah.", "park"),
+               yanis("Et alors ?", "park", "shocked"),
+               conte("Allah l'a remercié pour ce geste, et Il lui a pardonné ses péchés.", "mosquee",
+                     stamp="PARDONNÉ"),
+               yanis("Tout ça… pour un peu d'eau ?", "mosquee", "shocked"),
+               conte("Les compagnons ont demandé : même pour les animaux, il y a une récompense ? Il a répondu : "
+                     "pour chaque être vivant, il y a une récompense.", "mosquee"),
+               yanis("Alors j'arrête de dire que ça ne sert à rien.", "mosquee", "smile"),
+           ]),
+    rappel("ra07-grotte", "Les 3 hommes bloqués dans une grotte", "Bloqués dans une grotte… pour toujours ?",
+           "3 hommes bloqués dans une grotte… ce qui les a sauvés va te surprendre 🤲 Partage ce rappel.",
+           ["#invocation", "#histoire"], [
+               yanis("Frère, je fais des invocations, mais j'ai l'impression que rien ne change.", "park", "sad",
+                     tag="RIEN NE CHANGE"),
+               conte("Tu connais l'histoire des trois hommes bloqués dans une grotte ? Le Prophète, paix et salut "
+                     "sur lui, l'a racontée.", "mosquee"),
+               yanis("Bloqués ? Comment ça ?", "mosquee", "shocked"),
+               conte("Ils voyageaient. La pluie les a surpris, alors ils sont entrés dans une grotte. Et un énorme "
+                     "rocher est tombé devant l'entrée.", "waiting", stamp="BLOQUÉS", dark=0.35),
+               conte("Impossible de le pousser. Alors ils se sont dit : invoquons Allah, chacun avec la meilleure action qu'il a "
+                     "faite sincèrement pour Lui.", "waiting", dark=0.3),
+               yanis("Et le premier, il a dit quoi ?", "waiting", "smile"),
+               conte("Seigneur, chaque soir, je donnais le lait à mes parents avant mes enfants. Un soir, ils "
+                     "dormaient. Je suis resté debout avec le bol jusqu'au matin, pour ne pas les réveiller. "
+                     "Et le rocher a bougé. Un petit peu.", "park"),
+               yanis("Et le deuxième ?", "waiting", "shocked"),
+               conte("Il avait eu l'occasion de commettre un grand péché. Personne ne l'aurait jamais su. Mais il "
+                     "a eu peur d'Allah, et il a renoncé. Le rocher a bougé encore.", "park"),
+               yanis("Et le dernier ?", "park", "shocked", tag="LE DERNIER"),
+               conte("Un de ses ouvriers était parti sans prendre son salaire. L'homme l'a fait fructifier pendant "
+                     "des années. Quand l'ouvrier est revenu, il y avait des vaches, des moutons, des chameaux. "
+                     "Et il lui a tout donné.", "cafe"),
+               conte("Alors le rocher s'est écarté, et ils sont sortis.", "mosquee", stamp="LIBRES"),
+               yanis("Donc mes bonnes actions cachées… elles peuvent me sauver un jour ?", "mosquee", "smile"),
+               conte("Fais du bien quand personne ne te voit. Et le jour où tu seras en difficulté, invoque Allah "
+                     "avec.", "mosquee"),
+           ]),
+]
