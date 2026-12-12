@@ -30,13 +30,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="flex min-h-dvh flex-col">
         <header className="mx-auto flex w-full max-w-3xl items-center justify-between px-4 py-4">
           <Link href="/" className="text-lg font-black whitespace-nowrap">Révise <span className="text-indigo-600">Malin</span></Link>
-          <nav className="flex gap-4 text-sm font-semibold whitespace-nowrap text-indigo-600"><Link href="/fiches">Fiches</Link><Link href="/#outil">Créer une fiche</Link></nav>
+          <nav className="flex gap-3 text-sm font-semibold whitespace-nowrap text-indigo-600 sm:gap-4"><Link href="/fiches">Fiches</Link><Link href="/brevet">Brevet</Link><Link href="/bac">Bac</Link><Link className="hidden sm:inline" href="/#outil">Créer une fiche</Link></nav>
         </header>
         <div className="flex-1">{children}</div>
         <footer className="mt-16 border-t border-[var(--line)] py-8 text-sm muted">
           <div className="mx-auto flex max-w-3xl flex-wrap gap-x-5 gap-y-2 px-4">
             <span>© 2026 {SITE.name}</span>
             <Link href="/fiches">Fiches de révision</Link>
+            <Link href="/brevet">Brevet</Link>
+            <Link href="/bac">Bac</Link>
             <Link href="/mentions-legales">Mentions légales</Link>
             <Link href="/confidentialite">Confidentialité et cookies</Link>
           </div>

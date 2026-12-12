@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AdSlot } from "@/components/ad-slot";
 import { QuizPlay } from "@/components/quiz-play";
-import { FICHES, fichesProches, getFiche, quizMelange } from "@/content/fiches";
+import { FICHES, classesDeFiche, fichesProches, getFiche, quizMelange } from "@/content/fiches";
 import { SITE } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -61,6 +61,11 @@ export default async function FichePage({ params }: Props) {
       </nav>
       <h1 className="mt-3 text-3xl leading-tight font-black sm:text-4xl">{f.titre} : fiche de révision et quiz</h1>
       <p className="mt-2 muted">{f.matiere} · {f.niveau} · {f.quiz.length} questions corrigées</p>
+      <p className="mt-2 flex flex-wrap gap-2 text-sm">
+        {classesDeFiche(f).map((c) => (
+          <Link key={c.slug} className="rounded-full border border-[var(--line)] px-2 py-0.5 font-semibold text-indigo-600" href={`/classe/${c.slug}`}>Fiches {c.nom}</Link>
+        ))}
+      </p>
 
       <article className="card mt-6 p-5" data-testid="fiche">
         <h2 className="text-xl font-black">L&apos;essentiel à retenir</h2>

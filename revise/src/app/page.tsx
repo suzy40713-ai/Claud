@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { NavClasses } from "@/components/liste-fiches";
 import { Studio } from "@/components/studio";
 import { FICHES } from "@/content/fiches";
 
@@ -38,7 +39,8 @@ export default function Home() {
           <li>Refais le quiz le lendemain : c&apos;est la répétition espacée qui fixe les connaissances.</li>
         </ol>
         <h2 className="mt-6 text-2xl font-black">Fiches de révision prêtes à l&apos;emploi</h2>
-        <p className="muted">Pas ton cours sous la main ? Révise avec nos {FICHES.length} fiches gratuites, chacune avec un quiz corrigé.</p>
+        <p className="muted">Pas ton cours sous la main ? Révise avec nos {FICHES.length} fiches gratuites de la 6e à la terminale, chacune avec un quiz corrigé. Choisis ta classe ou prépare le brevet et le bac :</p>
+        <NavClasses />
         <ul className="flex flex-wrap gap-2">
           {FICHES.slice(0, 12).map((f) => (
             <li key={f.slug}><Link className="choice inline-block text-sm" href={`/fiches/${f.slug}`}>{f.titre}</Link></li>
