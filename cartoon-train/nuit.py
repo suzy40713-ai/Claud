@@ -166,3 +166,9 @@ STORIES = [dict(
         B("Toi, tu as encore le temps. Demain, ce réveil va sonner. Lève-toi.", "chambre_aube",
           [(YANIS, 540, dict(expr="smile", look="CAM"))], (540, 1250, 1.0), cta=True, **N),
     ])]
+
+# sous-titres calés sur les temps des mots ElevenLabs (voir audio-elevenlabs/nuit/nu01_wt.json)
+import json as _json, os as _os
+_WT = _json.load(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "audio-elevenlabs/nuit/nu01_wt.json")))
+for _i, _b in enumerate(STORIES[0]["beats"]):
+    _b["fx"]["wt"] = _WT[str(_i)]

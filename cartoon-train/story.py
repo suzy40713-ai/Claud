@@ -607,10 +607,15 @@ def captions(sg, t):
     for k, wt in enumerate(weights):
         starts.append(acc)
         acc += dur * wt / tot
-    for k in range(len(words)):
-        if t < starts[k] + dur * weights[k] / tot:
-            idx = k
-            break
+    wt = sg["fx"].get("wt")  # vrais débuts de mots (s), si fournis
+    if wt and len(wt) == len(words):
+        starts = [sg["t0"] + x for x in wt]
+        idx = max([k for k in range(len(words)) if starts[k] <= t] or [0])
+    else:
+        for k in range(len(words)):
+            if t < starts[k] + dur * weights[k] / tot:
+                idx = k
+                break
     kw = STORY.get("caps") == "keywords"
     # groupes de mots
     groups, g = [], []
