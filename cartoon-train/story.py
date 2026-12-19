@@ -773,6 +773,9 @@ def mix(segs, total, out, voice=True):
                 m[j:j + len(seg)] += seg.astype(np.float32)
     for sg in segs:
         x, srr = tts.read_wav(sg["wav"])
+        if srr != sr:  # sinon une voix à 24 kHz est jouée trop vite (voix de chipmunk)
+            x = np.interp(np.arange(int(len(x) * sr / srr)) * srr / sr, np.arange(len(x)), x).astype(np.float32)
+            srr = sr
         i0 = int(sg["t0"] * sr)
         if voice:
             m[i0:i0 + len(x)] += engine.room(x, srr, 0.06) * 1.0
