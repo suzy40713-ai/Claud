@@ -298,6 +298,13 @@ def hair_parts(style, col, x, hy, R):
             f(x - R * 0.99), f(hy - R * 0.1), f(R * 1.02), f(R * 1.02), f(x + R * 0.99), f(hy - R * 0.1),
             f(x + R * 0.8), f(hy - R * 0.62), f(x - R * 0.25), f(hy - R * 0.55),
             f(x - R * 0.85), f(hy - R * 0.45), f(x - R * 0.99), f(hy - R * 0.1)), fill=col, sw=6)
+    elif style == "hijab":  # voile qui encadre le visage et tombe sur les épaules (découpe evenodd)
+        cy_, rx_, ry_ = hy + R * 0.12, R * 0.8, R * 0.92
+        front = path("M %s %s Q %s %s %s %s Q %s %s %s %s Z M %s %s A %s %s 0 1 0 %s %s A %s %s 0 1 0 %s %s Z" % (
+            f(x - R * 1.3), f(hy + R * 1.8), f(x - R * 1.4), f(hy - R * 1.3), f(x), f(hy - R * 1.22),
+            f(x + R * 1.4), f(hy - R * 1.3), f(x + R * 1.3), f(hy + R * 1.8),
+            f(x - rx_), f(cy_), f(rx_), f(ry_), f(x + rx_), f(cy_), f(rx_), f(ry_), f(x - rx_), f(cy_)),
+            fill=col, sw=6, extra='fill-rule="evenodd"')
     else:  # short
         front = path("M %s %s A %s %s 0 0 1 %s %s Q %s %s %s %s Z" % (
             f(x - R * 0.98), f(hy - R * 0.2), f(R * 1.03), f(R * 1.03), f(x + R * 0.98), f(hy - R * 0.2),

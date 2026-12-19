@@ -845,6 +845,9 @@ def main():
     elif a.story.startswith("pc") or a.story.startswith("pg") or a.story == "percer":
         from percer import STORIES as PR
         stories = [s_ for s_ in PR if a.story == "percer" or s_["slug"].startswith(a.story)]
+    elif a.story.startswith("nu"):
+        from nuit import STORIES as NU
+        stories = [s_ for s_ in NU if s_["slug"].startswith(a.story)]
     elif a.story.startswith("ra"):
         from rappel import STORIES as RA
         stories = [s_ for s_ in RA if a.story == "raall" or s_["slug"].startswith(a.story)]
