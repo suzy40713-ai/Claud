@@ -853,6 +853,9 @@ def main():
     elif a.story.startswith("nu"):
         from nuit import STORIES as NU
         stories = [s_ for s_ in NU if s_["slug"].startswith(a.story)]
+    elif a.story.startswith("sr"):
+        from sirat import STORIES as SR
+        stories = [s_ for s_ in SR if s_["slug"].startswith(a.story)]
     elif a.story.startswith("ra"):
         from rappel import STORIES as RA
         stories = [s_ for s_ in RA if a.story == "raall" or s_["slug"].startswith(a.story)]
